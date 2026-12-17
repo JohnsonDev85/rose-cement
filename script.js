@@ -17,7 +17,23 @@ const db = firebase.firestore();
 db.enablePersistence().catch((err) => {
   console.warn("Offline persistence haikuwezekana: ", err.code);
 });
+// ================= SYSTEM LOCK =================
+const LOCK_CONTACT = "+255774633472"; // weka namba yako hapa
 
+const lockScreen = document.createElement('div');
+lockScreen.style.cssText = 'display:none; position:fixed; inset:0; z-index:99999; ' +
+  'background:#111; color:#fff; align-items:center; justify-content:center; ' +
+  'text-align:center; padding:24px; font:bold 20px sans-serif;';
+lockScreen.textContent = 'The system is locked. Contact ' + LOCK_CONTACT + ' for release.';
+document.body.appendChild(lockScreen);
+
+// Inasikiliza Firestore muda wote
+db.collection('system').doc('license').onSnapshot((doc) => {
+  const locked = doc.exists && doc.data().active === false;
+  lockScreen.style.display = locked ? 'flex' : 'none';
+}, (err) => {
+  console.warn('License check imeshindikana:', err.code);
+});
 const CLOUD_NAME = "o8a7vquz";
 const UPLOAD_PRESET = "cement-receipt";
 const PRICE_PER_BAG = 17200;
