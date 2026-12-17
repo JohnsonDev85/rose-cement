@@ -384,7 +384,7 @@ async function doLogin() {
     showError('Password si sahihi. Jaribu tena.');
   } catch (err) {
     console.error("Firebase Login Error:", err);
-    showError('Connection Error. Angalia connection yako.');
+   showError('Error: ' + err.code + ' | ' + err.message);
   } finally {
     loginBtn.disabled = false;
     loginBtn.textContent = 'Login';
